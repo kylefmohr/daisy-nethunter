@@ -1,0 +1,26 @@
+# Build outputs — flashable artifacts are published as GitHub Release assets,
+# not committed to the repository.
+out/
+*.zip
+*.img
+*.img.gz
+*.img.lz4
+*.tar.xz
+*.tar.gz
+
+# Device-specific dumps (contain your phone's partitions / serials — never commit)
+backups/
+
+# Local scratch space, build trees, logs
+work/
+tmp/
+*.log
+.DS_Store
+
+# Toolchains and vendor kernel sources (multi-GB, fetched on demand)
+toolchains/
+kernel/
+kernel-*/
+src/
+kali-nethunter-installer/
+kali-nethunter-kernel-builder/

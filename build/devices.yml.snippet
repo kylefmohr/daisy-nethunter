@@ -1,0 +1,33 @@
+# Add this entry to kali-nethunter-kernels/devices.yml (upstream NetHunter)
+# and place the kernel image + DTB in:
+#   kernels/eleven/daisy-los/Image.gz-dtb
+#   kernels/eleven/daisy-los/dtb.img
+#
+# Then, from kali-nethunter-installer:
+#   ./build.py -k daisy-los -11 --rootfs full -r 2026.3
+#
+# NOTE: upstream will not carry this device until the port is accepted; keep
+#       this snippet in your fork.
+
+- daisy:
+    model  : Xiaomi Mi A2 Lite
+    images :
+      - id     : daisy-los
+        name   : Xiaomi Mi A2 Lite (LineageOS 18.1)
+        android: eleven
+    kernels:
+      - id          : daisy-los
+        description : Xiaomi Mi A2 Lite (Redmi 6 Pro) for LineageOS 18.1
+        kernelstring: NetHunter kernel for Xiaomi Mi A2 Lite (daisy)
+        arch        : arm64
+        block       : /dev/block/bootdevice/by-name/boot_a
+        devicenames : daisy
+        modules     : 1
+        slot_device : 1
+        versions    :
+          - android    : eleven
+            linux      : 4.9.337
+            description: LineageOS 18.1 (Android 11)
+            author     : daisy-nh
+            source     : 'git clone https://github.com/DEDSEC-ROMS/MagicKali_Kernel.git -b daisy'
+            features   : [HID, Injection, RTL88XXAU, RTL8188EUS, RTL8192CU, ATH9K_HTC, MT7601U, RT2800USB, BT_HCIVHCI, CAN, SDR, NFS]
